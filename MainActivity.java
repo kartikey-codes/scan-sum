@@ -25,7 +25,6 @@ import com.google.android.gms.vision.Frame;
 import com.google.android.gms.vision.text.TextBlock;
 import com.google.android.gms.vision.text.TextRecognizer;
 import com.canhub.cropper.CropImage;
-import com.canhub.cropper.CropImageActivity;
 
 import java.io.IOException;
 
@@ -89,10 +88,10 @@ public class MainActivity extends AppCompatActivity {
 
     private void getTextFromImage(Bitmap bitmap) {
         TextRecognizer recognizer = new TextRecognizer.Builder(this).build();
-        if (recognizer.isOperational()) {
+        if (!recognizer.isOperational()) {
             Toast.makeText(MainActivity.this, "Error Occurred!!!", Toast.LENGTH_SHORT).show();
         } else {
-            Frame frame = new Frame.Builder().setBitmap(bitmap.build());
+            Frame frame = new Frame.Builder().setBitmap(bitmap).build();
             SparseArray<TextBlock> textBlockSparseArray = recognizer.detect(frame);
             StringBuilder stringBuilder = new StringBuilder();
             for (int i = 0; i < textBlockSparseArray.size(); i++) {
@@ -111,14 +110,5 @@ public class MainActivity extends AppCompatActivity {
         ClipData clip = ClipData.newPlainText("Copied data", text);
         clipboard.setPrimaryClip(clip);
         Toast.makeText(MainActivity.this, "Copied to clipboard!", Toast.LENGTH_SHORT).show();
-    }
-        private void startCrop (Uri imageuri){
-            Cropimage.activity(imageuri)
-                    .setGuidelines(CropImageView.Guidelines.ON)
-                    .setMultiTouchEnabled(true)
-                    .start(this);
-
-
-        }
     }
 }
